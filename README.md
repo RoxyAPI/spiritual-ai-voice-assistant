@@ -8,6 +8,7 @@
 
 > Open source AI voice assistant you talk to out loud. It answers with real Western astrology, Vedic astrology, numerology, tarot, human design, forecast timelines, biorhythm, I Ching, crystals, dreams, and angel numbers, grounded in [RoxyAPI](https://roxyapi.com) Remote MCP, not language model guesses. Ships an embeddable voice widget you can drop on any site in one line.
 
+[![Build with AI](https://img.shields.io/badge/Build_with_AI-Open_in_your_builder-14b8a6?style=for-the-badge)](https://roxyapi.com/templates/spiritual-ai-voice-assistant#builders)
 [![Get API Key](https://img.shields.io/badge/Get_API_Key-RoxyAPI-14b8a6?style=for-the-badge&logo=key&logoColor=white)](https://roxyapi.com/pricing)
 [![Try the API live](https://img.shields.io/badge/Try_API_Live-Free_in_browser-22c55e?style=for-the-badge&logo=swagger&logoColor=white)](https://roxyapi.com/api-reference)
 [![Remote MCP](https://img.shields.io/badge/Remote_MCP-Setup-a855f7?style=for-the-badge&logo=anthropic&logoColor=white)](https://roxyapi.com/docs/mcp)
@@ -127,7 +128,7 @@ You speak -> browser transcribes -> LLM picks a tool -> Remote MCP calls RoxyAPI
 
 1. You tap the orb and ask a question out loud
 2. The browser transcribes your speech (no audio leaves for a third party voice service)
-3. The LLM selects the right tool from 160+ auto-discovered Remote MCP tools
+3. The LLM selects the right tool from the Remote MCP tools it was given
 4. [RoxyAPI](https://roxyapi.com) computes the answer from verified engines, verified against NASA JPL Horizons
 5. The LLM interprets the structured data and the reply is spoken back in your language
 
@@ -143,16 +144,25 @@ Speech recognition and speech synthesis use the browser Web Speech API. That mea
 
 ## Remote MCP Tool Discovery
 
-This assistant uses [Model Context Protocol](https://modelcontextprotocol.io) to discover every available tool from [RoxyAPI](https://roxyapi.com) at runtime. No manual endpoint wiring: all tools across 17 spiritual domains plus location geocoding are ready out of the box. Connections are initialized once and cached, so only the first request after a deploy pays the setup cost.
+This assistant uses [Model Context Protocol](https://modelcontextprotocol.io) to discover every tool from [RoxyAPI](https://roxyapi.com) at runtime: 255+ tools across 17 spiritual domains plus location geocoding, with no endpoint wired by hand. Connections are initialized once and cached, so only the first request after a deploy pays the setup cost.
 
-Enable a subset with the `ROXYAPI_PRODUCTS` environment variable (fewer tools means faster, more accurate tool selection):
+### Which tools the model sees
+
+**By default the model sees 30 tools: the headline readings of all 18 products, so every domain answers and each spoken turn stays fast.** Every tool definition is sent to the model on every turn, and model vendors document tool selection getting less accurate as that list grows, so the default keeps it short.
+
+| Setting | What the model sees |
+|---|---|
+| Nothing set | 30 curated tools across all 18 products (`CHATBOT_TOOLS` in [`src/lib/mcp.ts`](https://github.com/RoxyAPI/spiritual-ai-voice-assistant/blob/main/src/lib/mcp.ts)) |
+| `ROXYAPI_MCP_PRODUCTS=astrology,tarot,location` | Every tool of the products you name |
+| `ROXYAPI_MCP_TOOLS=all` | Every tool of every connected product |
+| `ROXYAPI_MCP_TOOLS=post_tarot_daily,get_location_search` | Exactly the tools you list |
 
 ```env
 # Keep location enabled alongside any chart product so spoken birthplaces resolve to coordinates.
-ROXYAPI_PRODUCTS=astrology,tarot,location
+ROXYAPI_MCP_PRODUCTS=astrology,tarot,location
 ```
 
-Available slugs: `astrology`, `vedic-astrology`, `tarot`, `numerology`, `human-design`, `forecast`, `biorhythm`, `crystals`, `angel-numbers`, `iching`, `dreams`, `location`.
+Available slugs: `astrology`, `vedic-astrology`, `forecast`, `human-design`, `chinese-astrology`, `feng-shui`, `mesoamerican-astrology`, `vastu`, `numerology`, `kabbalah`, `tarot`, `biorhythm`, `ayurveda`, `iching`, `crystals`, `dreams`, `angel-numbers`, `location`. The older `ROXYAPI_PRODUCTS` name still works. Every tool call also asks for the compact response shape: the same complete data in fewer tokens.
 
 ## Architecture
 
@@ -174,7 +184,7 @@ src/
 |  \- SetupRequired.tsx      # First run key setup screen
 |- lib/
 |  |- ai.ts                  # Multi-provider LLM config (Gemini/Claude/GPT)
-|  |- mcp.ts                 # Remote MCP discovery and tool caching
+|  |- mcp.ts                 # Remote MCP discovery, picks the tools the model sees
 |  |- prompts.ts             # Spoken system prompt and tool-selection rules
 |  \- voice/                 # Browser speech recognition, synthesis, helpers
 \- app/embed.js/route.ts     # Route handler serving the widget loader for third-party sites
@@ -204,7 +214,8 @@ This Template is built to run with little upkeep:
 | `ANTHROPIC_API_KEY` | If Anthropic | none | Anthropic key |
 | `OPENAI_API_KEY` | If OpenAI | none | OpenAI key |
 | `ROXYAPI_MCP_URL` | No | `https://roxyapi.com/mcp` | Base URL for Remote MCP endpoints |
-| `ROXYAPI_PRODUCTS` | No | all 12 | Comma-separated slugs to enable |
+| `ROXYAPI_MCP_PRODUCTS` | No | All 18 products | Comma-separated slugs to connect. `ROXYAPI_PRODUCTS` is still read |
+| `ROXYAPI_MCP_TOOLS` | No | 30 curated tools | Comma-separated tool names the model sees, or `all` |
 | `MAX_TOOL_STEPS` | No | `5` | Max tool-call round trips per message |
 | `WIDGET_ALLOWED_ORIGINS` | No | any | Sites allowed to embed the widget |
 
