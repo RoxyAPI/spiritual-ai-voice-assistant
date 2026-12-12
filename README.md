@@ -48,7 +48,7 @@ AI voice readings are only as trustworthy as the data behind them. This Template
 | **Crystals** | Stones by zodiac and chakra, birthstones, healing properties |
 | **Dreams** | Symbol interpretation across thousands of symbols |
 | **Angel Numbers** | Meaning of 111, 222, 444, 1111, and any recurring number |
-| **Location** | City search that turns "born in Mumbai" into coordinates and a timezone, so nobody has to say latitude out loud |
+| **Location** | City search that turns "born in Chicago" into coordinates and a timezone, so nobody has to say latitude out loud |
 
 It detects the language you speak and replies in the same one.
 
