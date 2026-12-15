@@ -75,7 +75,7 @@ const jsonLd = {
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
       creator: { "@type": "Organization", name: "RoxyAPI", url: "https://roxyapi.com" },
       featureList: [
-        "Hands free voice readings across 17 spiritual domains",
+        "Hands free voice readings across 18+ insight domains",
         "Embeddable bottom corner voice widget for any website",
         "Answers grounded in verified calculations, not hallucinations",
         "Speaks and understands the user language",
@@ -136,7 +136,7 @@ export default function Home() {
         </section>
 
         <section className="space-y-6 text-center">
-          <h2 className="text-2xl font-bold text-zinc-100">One key. Thirteen spiritual domains.</h2>
+          <h2 className="text-2xl font-bold text-zinc-100">One key. 18+ insight domains.</h2>
           <p className="mx-auto max-w-2xl text-sm text-zinc-400">
             The assistant reaches every RoxyAPI domain through a single Remote MCP connection, plus
             location geocoding so a spoken birthplace becomes a chart ready coordinate automatically.
@@ -178,7 +178,7 @@ export default function Home() {
         <section className="rounded-2xl border border-white/10 bg-white/[0.02] p-8 space-y-4">
           <h2 className="text-2xl font-bold text-zinc-100">Built on RoxyAPI</h2>
           <p className="max-w-3xl text-sm text-zinc-400">
-            RoxyAPI is the multi domain spiritual intelligence API: one key, Remote MCP for AI agents,
+            RoxyAPI is the multi domain insight API: one key, Remote MCP for AI agents,
             typed SDKs, drop in UI, free Templates, and flat all inclusive pricing. Calculations are
             verified against NASA JPL Horizons.
           </p>
