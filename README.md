@@ -16,6 +16,8 @@
 [![More Templates](https://img.shields.io/badge/More_Templates-RoxyAPI-ec4899?style=for-the-badge&logo=github&logoColor=white)](https://roxyapi.com/templates)
 [![Deploy with Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?style=for-the-badge&logo=vercel)](https://vercel.com/new/clone?repository-url=https://github.com/RoxyAPI/spiritual-ai-voice-assistant&env=ROXY_API_KEY,GOOGLE_GENERATIVE_AI_API_KEY&envDescription=API%20keys%20for%20RoxyAPI%20and%20your%20LLM%20provider&envLink=https://roxyapi.com/pricing)
 
+MIT licensed. Runs on a RoxyAPI key: a free 14-day trial key on request at [roxyapi.com/contact](https://roxyapi.com/contact?subject=trial), or any plan from $39 a month for every domain.
+
 Browser native speech in, spoken reading out. Auto-discovered Remote MCP tools, multi-provider LLM support (Gemini, Claude, GPT), and a one-line embeddable widget.
 
 **Clone. Add keys. Deploy. A live spiritual voice assistant in 30 minutes.**
@@ -28,7 +30,7 @@ Browser native speech in, spoken reading out. Auto-discovered Remote MCP tools, 
 
 AI voice readings are only as trustworthy as the data behind them. This Template grounds every spoken answer in real, verified calculations. Speech to text and text to speech run for free in the browser, and every reading is computed by [RoxyAPI](https://roxyapi.com) tools through [Remote MCP](https://roxyapi.com/docs/mcp), then read aloud. You bring your own language model, so the voice and personality are yours, and the calculations are verified against NASA JPL Horizons before a single word is spoken.
 
-**Seventeen spiritual domains plus location geocoding. Auto-discovered tools. Multilingual. Any LLM. No extra voice account.**
+**18+ insight domains, location included. Auto-discovered tools. 10+ languages. Any LLM. No extra voice account.**
 
 | Domain | What You Can Ask Out Loud |
 |--------|---------------------------|
@@ -144,7 +146,7 @@ Speech recognition and speech synthesis use the browser Web Speech API. That mea
 
 ## Remote MCP Tool Discovery
 
-This assistant uses [Model Context Protocol](https://modelcontextprotocol.io) to discover every tool from [RoxyAPI](https://roxyapi.com) at runtime: 255+ tools across 17 spiritual domains plus location geocoding, with no endpoint wired by hand. Connections are initialized once and cached, so only the first request after a deploy pays the setup cost.
+This assistant uses [Model Context Protocol](https://modelcontextprotocol.io) to discover every tool from [RoxyAPI](https://roxyapi.com) at runtime: 258+ tools across 18+ insight domains, with no endpoint wired by hand. Connections are initialized once and cached, so only the first request after a deploy pays the setup cost.
 
 ### Which tools the model sees
 
@@ -288,4 +290,4 @@ MIT. Clone, modify, rebrand, and ship under your own brand. No royalty, no attri
 
 ---
 
-Built with [RoxyAPI](https://roxyapi.com), the multi domain spiritual intelligence API behind real astrology, tarot, and numerology calculations.
+Built with [RoxyAPI](https://roxyapi.com), the multi domain insight API behind real astrology, tarot, and numerology calculations.
